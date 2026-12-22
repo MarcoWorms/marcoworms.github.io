@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "calibration": {
+    "textTemperature": 1.2789,
+    "audioTemperature": 1.1474
+  },
+  "models": {
+    "text": {
+      "name": "scamshield-mmBERT-small-int8",
+      "file": null,
+      "tokenizerFile": "text_tokenizer.json",
+      "available": true,
+      "temperature": 1.2789,
+      "vocabSize": 48000,
+      "bytes": 61527383,
+      "sha256": "bf190555049dee34d5a05c4fb86af62c9737c7de9288343310ff1640ad41caed",
+      "valMetrics": {
+        "temperature": 1.2789,
+        "raw_ece": 0.0045,
+        "calibrated_ece": 0.0041,
+        "eer": 0.00524,
+        "brier": 0.00426,
+        "precision": 0.9949,
+        "recall": 0.9924,
+        "f1": 0.9936
+      },
+      "parts": [
+        "text_scam_int8.onnx.part0",
+        "text_scam_int8.onnx.part1",
+        "text_scam_int8.onnx.part2",
+        "text_scam_int8.onnx.part3"
+      ]
+    },
+    "audio": {
+      "name": "scamshield-voiceguard-tiny-int8",
+      "file": "voiceguard_int8.onnx",
+      "available": true,
+      "temperature": 1.1474,
+      "bytes": 913848,
+      "sha256": "08c310627746c0907d89e4693a3aced4e51b4cfa99580cd696afe8e8475b3447",
+      "valMetrics": {
+        "temperature": 1.1474,
+        "raw_ece": 0.03012,
+        "calibrated_ece": 0.03636,
+        "eer": 0.08615,
+        "brier": 0.0706,
+        "precision": 0.912,
+        "recall": 0.9149,
+        "f1": 0.9134
+      },
+      "parts": null
+    }
+  },
+  "updatedAt": "2026-12-22T12:30:56.565Z"
+}
