@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "calibration": {
-    "textTemperature": 1.2789,
+    "textTemperature": 0.999,
     "audioTemperature": 1.1474
   },
   "models": {
@@ -10,19 +10,19 @@
       "file": null,
       "tokenizerFile": "text_tokenizer.json",
       "available": true,
-      "temperature": 1.2789,
+      "temperature": 0.999,
       "vocabSize": 48000,
-      "bytes": 61527383,
-      "sha256": "bf190555049dee34d5a05c4fb86af62c9737c7de9288343310ff1640ad41caed",
+      "bytes": 61527384,
+      "sha256": "98ea33af7f3266d7da73148c4643ca6c929560d42aef7b09b59ef15895103d58",
       "valMetrics": {
-        "temperature": 1.2789,
-        "raw_ece": 0.0045,
-        "calibrated_ece": 0.0041,
-        "eer": 0.00524,
-        "brier": 0.00426,
-        "precision": 0.9949,
-        "recall": 0.9924,
-        "f1": 0.9936
+        "temperature": 0.999,
+        "raw_ece": 0.00228,
+        "calibrated_ece": 0.00228,
+        "eer": 0.00385,
+        "brier": 0.00124,
+        "precision": 1,
+        "recall": 0.9965,
+        "f1": 0.9982
       },
       "parts": [
         "text_scam_int8.onnx.part0",
@@ -51,5 +51,5 @@
       "parts": null
     }
   },
-  "updatedAt": "2026-12-22T12:30:56.565Z"
+  "updatedAt": "2026-12-22T16:29:15.218Z"
 }
