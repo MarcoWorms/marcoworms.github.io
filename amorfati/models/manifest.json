@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "name": "amorfati-mmBERT-small-int8",
+  "backbone": "jhu-clsp/mmBERT-small",
+  "license": "Apache-2.0",
+  "signalIds": [
+    "catastrophizing",
+    "fatalism",
+    "fearmongering",
+    "cynical_rage",
+    "yes_sayer"
+  ],
+  "calibration": {
+    "temperature": 1.0434,
+    "yellowThreshold": 0.35,
+    "redThreshold": 0.65,
+    "yesSayerThreshold": 0.42
+  },
+  "model": {
+    "file": "amorfati_int8.onnx",
+    "tokenizerFile": "tokenizer.json",
+    "vocabSize": 38000,
+    "maxLength": 192,
+    "bytes": 87022014,
+    "sha256": "3346491180fe868e828c77cda7428cf9e25ba0b41a68d0d5a1c25be90a87cb54",
+    "parts": [
+      "amorfati_int8.part00.bin",
+      "amorfati_int8.part01.bin",
+      "amorfati_int8.part02.bin",
+      "amorfati_int8.part03.bin",
+      "amorfati_int8.part04.bin",
+      "amorfati_int8.part05.bin"
+    ]
+  },
+  "benchmarks": {
+    "sizeMB": 82.99,
+    "cpuLatencyP50Ms": 15.28,
+    "cpuLatencyP95Ms": 19.82,
+    "val": {
+      "temperature": 1.0434,
+      "mae": 0.106,
+      "rmse": 0.1613,
+      "spearman": 0.8454,
+      "ece": 0.0247,
+      "doom_f1": 0.8598,
+      "doom_precision": 0.8166,
+      "doom_recall": 0.9079,
+      "doom_auc": 0.9562,
+      "band_macro_f1": 0.7617,
+      "band_acc": 0.8085
+    },
+    "stressSuite": {
+      "total": 78,
+      "exactBandAcc": 0.9359,
+      "doomRecallAt65": 1,
+      "greenClearRate": 0.9118,
+      "hardNegativeFalsePositiveRate": 0,
+      "yesSayerDetectionRate": 0.6875,
+      "yellowBandCalibrationRate": 1,
+      "counts": {
+        "red": "34/34",
+        "yellow": "10/10",
+        "green": "31/34",
+        "hardneg_fp": "0/18",
+        "yessayer": "11/16"
+      }
+    }
+  }
+}

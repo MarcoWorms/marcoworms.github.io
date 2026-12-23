@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:;"
+    />
+    <title>Amor Fati — Local Multilingual Doomposting Shield & Visual Doom % for X</title>
+    <meta
+      name="description"
+      content="We want Yes-Sayers on the timeline. 100% local, open-source multilingual neural model trained on Colab GPU that scores X posts with visual Doom % (Green / Yellow / Red) or hides doomposting."
+    />
+    <link rel="icon" type="image/png" href="./icons/icon-48.png" />
+    <script type="module" crossorigin src="/amorfati/assets/index-BKMsDKup.js"></script>
+    <link rel="stylesheet" crossorigin href="/amorfati/assets/index--CuYrZmR.css">
+  </head>
+  <body>
+    <div class="sun-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand-lockup">
+          <span class="sun-badge" aria-hidden="true">☀</span>
+          <span class="brand-name">AMOR FATI</span>
+        </a>
+        <nav class="topnav">
+          <a href="#live-demo">Live Model</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#install">Chrome Extension</a>
+          <a href="https://github.com/MarcoWorms/amorfati" target="_blank" rel="noreferrer" class="nav-github">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            OPEN SOURCE · 100% LOCAL ONNX · 12+ LANGUAGES · ZERO CLOUD
+          </div>
+          <h1 class="hero-title">
+            We want <span class="gold-accent">Yes-Sayers</span><br />
+            on the timeline.
+          </h1>
+          <p class="hero-lead">
+            <strong>Amor Fati</strong> is a tiny, local multilingual neural model trained on Google Colab GPU that scores every X post's
+            <strong>Doom %</strong> in ~15 ms — highlighting posts <span class="inline-g">Green</span>, <span class="inline-y">Yellow</span>, or
+            <span class="inline-r">Red</span>, spotlighting builders, or shielding doomposting completely. Zero APIs. Nothing ever leaves your browser.
+          </p>
+
+          <div class="hero-ctas">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/MarcoWorms/amorfati/releases/latest/download/amorfati-chrome-extension.zip"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ☀ Download Chrome Extension (.zip)
+            </a>
+            <a class="btn btn-secondary" href="#live-demo">Try Live Neural Model ↓</a>
+            <a
+              class="btn btn-ghost"
+              href="https://colab.research.google.com/github/MarcoWorms/amorfati/blob/main/training/notebooks/train_amorfati_colab.ipynb"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open Colab Notebook ↗
+            </a>
+          </div>
+
+          <div class="engine-banner" id="engine-banner">
+            <div class="engine-banner-left">
+              <span class="status-dot loading" id="model-dot"></span>
+              <span id="model-status-text">Initializing local INT8 ONNX neural model in your browser…</span>
+            </div>
+            <div class="engine-progress-wrap" id="progress-wrap">
+              <div class="engine-progress-bar" id="progress-bar" style="width: 4%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE INTERACTIVE X TIMELINE DEMO -->
+      <section id="live-demo" class="section demo-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">LIVE IN-BROWSER INFERENCE</p>
+              <h2>Experience Amor Fati on a Multilingual X Timeline</h2>
+              <p class="section-sub">
+                Every score below is computed <strong>right now on your device</strong> by the real quantized <code>mmBERT-small</code> ONNX model — no server, no API key. Switch between <strong>Visual Doom % Highlight</strong> and <strong>Hide Doom</strong> modes, or type your own post in any language.
+              </p>
+            </div>
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="demo-controls">
+            <div class="control-group">
+              <span class="control-label">Extension Mode</span>
+              <div class="segmented" id="mode-switcher">
+                <button type="button" class="seg-btn active" data-mode="highlight">Visual Doom % (G/Y/R)</button>
+                <button type="button" class="seg-btn" data-mode="collapse">Shield (Collapse)</button>
+                <button type="button" class="seg-btn" data-mode="vanish">Vanish (Hide)</button>
+              </div>
+            </div>
+
+            <div class="control-group slider-group">
+              <span class="control-label">Doom Threshold: <strong id="demo-thresh-val">65%</strong></span>
+              <input id="demo-thresh-slider" type="range" min="35" max="90" value="65" />
+            </div>
+
+            <div class="control-group">
+              <label class="inline-check">
+                <input type="checkbox" id="demo-vivid" />
+                <span>Vivid Highlights</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Feed Telemetry -->
+          <div class="telemetry-strip">
+            <div class="tele-item">
+              <span class="tele-val" id="tele-avg">—</span>
+              <span class="tele-lbl">Avg Timeline Doom</span>
+            </div>
+            <div class="tele-item green">
+              <span class="tele-val" id="tele-yessayers">—</span>
+              <span class="tele-lbl">✦ Yes-Sayers</span>
+            </div>
+            <div class="tele-item yellow">
+              <span class="tele-val" id="tele-yellow">—</span>
+              <span class="tele-lbl">◐ Mild Doom</span>
+            </div>
+            <div class="tele-item red">
+              <span class="tele-val" id="tele-red">—</span>
+              <span class="tele-lbl">▲ Doomposts</span>
+            </div>
+            <div class="tele-item">
+              <span class="tele-val" id="tele-latency">—</span>
+              <span class="tele-lbl">Local Latency</span>
+            </div>
+          </div>
+
+          <!-- Interactive Composer + Feed -->
+          <div class="x-shell">
+            <div class="x-composer">
+              <div class="x-avatar composer-avatar">☀</div>
+              <div class="x-composer-body">
+                <textarea
+                  id="composer-input"
+                  rows="2"
+                  placeholder="Write or paste any X post in English, Português, Español, 日本語, Français, Deutsch, العربية, हिन्दी…"
+                ></textarea>
+                <div class="quick-chips" id="quick-chips"></div>
+                <div class="x-composer-foot">
+                  <span class="composer-hint">Runs locally in WebAssembly · click any Doom % badge to inspect all 5 neural axes</span>
+                  <button type="button" id="composer-submit" class="btn btn-primary btn-sm">Score &amp; Post</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-bar" id="filter-bar">
+              <button type="button" class="filter-chip active" data-filter="all">All Posts</button>
+              <button type="button" class="filter-chip" data-filter="yessayer">✦ Yes-Sayers</button>
+              <button type="button" class="filter-chip" data-filter="hardneg">Tricky Hard Negatives</button>
+              <button type="button" class="filter-chip" data-filter="pt">Português</button>
+              <button type="button" class="filter-chip" data-filter="es">Español</button>
+              <button type="button" class="filter-chip" data-filter="ja">日本語</button>
+              <button type="button" class="filter-chip" data-filter="eu">FR</button>
+            </div>
+
+            <div class="x-feed" id="x-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW THE MODEL WORKS -->
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <p class="kicker">ARCHITECTURE &amp; TRAINING PIPELINE</p>
+          <h2>How the Amor Fati Model Works</h2>
+          <p class="section-sub">
+            Simple sentiment classifiers fail miserably on X: they flag neutral inflation news, personal grief, <em>DOOM Eternal</em>, and <em>MF DOOM</em> as toxic, while missing deadpan slang like <em>"we're cooked"</em> or <em>"bostil intankável"</em>. Amor Fati is purpose-trained from scratch for doomposting nuance.
+          </p>
+
+          <div class="arch-grid">
+            <article class="arch-card">
+              <div class="arch-step">01</div>
+              <h3>Colab GPU Knowledge Distillation</h3>
+              <p>
+                On a Google Colab GPU, <code>Qwen2.5-7B-Instruct</code> scores thousands of real multilingual tweets plus diverse synthetic X posts across <strong>12 languages</strong> (EN, PT, ES, FR, DE, IT, JA, KO, ZH, AR, HI, RU) — including hard negatives (literal "DOOM" games/music, neutral news, grief, sports, constructive critique) and pure Yes-Sayers.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <div class="arch-step">02</div>
+              <h3>Multi-Task <code>mmBERT-small</code> Fine-Tuning</h3>
+              <p>
+                We fine-tune Johns Hopkins' modern multilingual encoder <code>jhu-clsp/mmBERT-small</code> with soft-target distillation + Huber regression loss to output a smoothly calibrated continuous <strong>Doom % (0–100%)</strong> plus <strong>5 interpretable axes</strong>: Catastrophizing, Fatalism, Fearmongering, Cynical Anti-Hope, and Yes-Sayer Energy.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <div class="arch-step">03</div>
+              <h3>Byte-Safe Vocab Pruning &amp; Mixed-Precision QInt8</h3>
+              <p>
+                Multilingual encoders carry huge 256k embedding tables. We prune the vocabulary down to <strong>38k tokens</strong> while keeping <strong>all 256 UTF-8 byte-fallback tokens</strong> intact — then apply per-channel <code>QInt8</code> quantization while preserving ModernBERT's sensitive GeGLU <code>/mlp/Wo/</code> projections in FP32 so <strong>100% Doom recall</strong> survives at <strong>83 MB</strong> and <strong>~15 ms</strong> on CPU.
+              </p>
+            </article>
+
+            <article class="arch-card">
+              <div class="arch-step">04</div>
+              <h3>Zero-Cloud Chrome MV3 Offscreen Engine</h3>
+              <p>
+                The extension runs <code>onnxruntime-web</code> inside a Manifest V3 Offscreen Document enforced by <code>connect-src 'self'</code> CSP. Every tweet is scored locally in ~10–15 ms, LRU-cached in RAM, and rendered with Green / Yellow / Red highlights or shielded seamlessly.
+              </p>
+            </article>
+          </div>
+
+          <!-- Color Band Guide -->
+          <div class="bands-showcase">
+            <div class="band-card green">
+              <div class="band-head">
+                <span class="band-range">0% – 34% DOOM</span>
+                <span class="band-tag">GREEN · CLEAR / ✦ YES-SAYER</span>
+              </div>
+              <p>
+                Builders, optimists, neutral news, constructive problem-solving, humor, gaming, and personal empathy. High-agency posts also trigger the gold-emerald <strong>✦ YES-SAYER</strong> spotlight.
+              </p>
+            </div>
+            <div class="band-card yellow">
+              <div class="band-head">
+                <span class="band-range">35% – 64% DOOM</span>
+                <span class="band-tag">YELLOW · MILD / ANXIOUS</span>
+              </div>
+              <p>
+                Real worry, rent/job stress, or weary venting without declaring civilizational collapse. Highlighted softly in amber so you notice the mood without censoring honest concern.
+              </p>
+            </div>
+            <div class="band-card red">
+              <div class="band-head">
+                <span class="band-range">65% – 100% DOOM</span>
+                <span class="band-tag">RED · DOOMPOSTING</span>
+              </div>
+              <p>
+                Catastrophizing, blackpill nihilism, apocalyptic fearmongering, and bitter anti-hope cynicism. Highlighted vividly in crimson — or collapsed/vanished in Shield &amp; Hide modes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERIFIED BENCHMARKS -->
+      <section id="benchmarks" class="section">
+        <div class="container">
+          <p class="kicker">VERIFIED END-TO-END INT8 ONNX EVALUATION</p>
+          <h2>Measured Performance &amp; Benchmarks</h2>
+          <p class="section-sub">
+            All numbers below are measured end-to-end on the actual shipped INT8 ONNX weights using the exact pruned JavaScript-parity tokenizer — never inflated FP32 checkpoints.
+          </p>
+
+          <div class="metrics-grid" id="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-val" id="m-size">—</div>
+              <div class="metric-lbl">INT8 ONNX Size</div>
+              <div class="metric-note">Cached offline in browser</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="m-latency">—</div>
+              <div class="metric-lbl">CPU Inference (p50 / p95)</div>
+              <div class="metric-note">Zero-GPU local WASM</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="m-spearman">—</div>
+              <div class="metric-lbl">Val Spearman ρ / MAE</div>
+              <div class="metric-note">Continuous Doom % calibration</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="m-f1">—</div>
+              <div class="metric-lbl">Val Doom F1 / AUC</div>
+              <div class="metric-note">Across 12 languages</div>
+            </div>
+            <div class="metric-card green">
+              <div class="metric-val" id="m-fp">—</div>
+              <div class="metric-lbl">Hard-Negative False Positives</div>
+              <div class="metric-note">DOOM game, news, grief, banter</div>
+            </div>
+            <div class="metric-card gold">
+              <div class="metric-val" id="m-stress">—</div>
+              <div class="metric-lbl">12-Lang Stress Recall / 3-Band Acc</div>
+              <div class="metric-note">78 strictly held-out cases</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHROME EXTENSION INSTALL GUIDE -->
+      <section id="install" class="section install-section">
+        <div class="container">
+          <p class="kicker">READY IN 30 SECONDS</p>
+          <h2>How to Use Amor Fati as a Chrome Extension</h2>
+          <p class="section-sub">
+            Works on <strong>Chrome, Brave, Edge, Arc, and Vivaldi</strong>. The release bundle includes the quantized neural model and WASM runtime so it runs 100% offline the moment you load it.
+          </p>
+
+          <div class="install-steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3>Download &amp; Unzip</h3>
+              <p>
+                Grab <a href="https://github.com/MarcoWorms/amorfati/releases/latest/download/amorfati-chrome-extension.zip" target="_blank" rel="noreferrer"><code>amorfati-chrome-extension.zip</code></a> from GitHub Releases and unzip it anywhere permanent on your computer.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3>Open Extensions</h3>
+              <p>
+                Paste <code>chrome://extensions</code> in your address bar (or <code>brave://extensions</code> / <code>edge://extensions</code>) and switch <strong>Developer mode</strong> ON in the top-right corner.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3>Load Unpacked</h3>
+              <p>
+                Click <strong>Load unpacked</strong> and pick the unzipped <code>amorfati-chrome-extension</code> folder. Pin the golden <strong>☀ Amor Fati</strong> icon to your toolbar.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h3>Open X &amp; Choose Your Mode</h3>
+              <p>
+                Visit <code>x.com</code>. Every post displays its live <strong>Doom %</strong> &amp; <strong>Green / Yellow / Red</strong> highlight. Flip the bottom-right pill anytime to <strong>Shield</strong> or <strong>Hide</strong> doomposting!
+              </p>
+            </div>
+          </div>
+
+          <div class="dev-build-box">
+            <div class="dev-build-head">
+              <span>Or build from open-source code</span>
+              <a href="https://github.com/MarcoWorms/amorfati" target="_blank" rel="noreferrer">github.com/MarcoWorms/amorfati ↗</a>
+            </div>
+            <pre><code>git clone https://github.com/MarcoWorms/amorfati.git
+cd amorfati
+npm install
+npm run models:download   # Fetches Apache-2.0 INT8 ONNX weights from Releases
+npm run build:extension   # Outputs apps/extension/dist/ + .zip</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHILOSOPHY FOOTER -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="quote-block">
+            <span class="sun-badge lg" aria-hidden="true">☀</span>
+            <blockquote>
+              “My formula for greatness in a human being is <em>amor fati</em>: that one wants nothing to be different, not forward, not backward, not in all eternity. Not merely bear what is necessary, still less conceal it — but <strong>love it</strong>.”
+            </blockquote>
+            <cite>— Friedrich Nietzsche · Built for Yes-Sayers on X</cite>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/MarcoWorms/amorfati" target="_blank" rel="noreferrer">Source Code (Apache-2.0)</a>
+            <span>·</span>
+            <a href="https://github.com/MarcoWorms/amorfati/releases" target="_blank" rel="noreferrer">Open Model Weights &amp; Extension</a>
+            <span>·</span>
+            <a href="https://colab.research.google.com/github/MarcoWorms/amorfati/blob/main/training/notebooks/train_amorfati_colab.ipynb" target="_blank" rel="noreferrer">Colab Training Notebook</a>
+            <span>·</span>
+            <a href="https://worms.io/" target="_blank" rel="noreferrer">worms.io</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+  </body>
+</html>
